@@ -11,7 +11,6 @@
 int main()
 {
     std::vector<int> testIds;
-    //std::array<int, 21> testIds{57,57,55,57,76,78,57,45,43,78,43,76,43, 78,57,45,57, 76,43,43,76};
     std::map<int, int> containerIds{};
     std::tuple<int,int,int> mostCommonIds = std::make_tuple(0,0,0);
 
@@ -39,13 +38,7 @@ int main()
         }
 
     }
-
-    std::println("{}", mostCommonIds);
- 
-    std::cout << "First common id: " << std::get<0>(mostCommonIds) << "\n"
-        << "Second common id: " << std::get<1>(mostCommonIds) << "\n"
-       << "Third common id: " <<  std::get<2>(mostCommonIds) << "\n";
-
+    std::println("Most Commond Ids: {}", mostCommonIds);
 
     /*
     for(const auto& [id, amount] : containerIds)
