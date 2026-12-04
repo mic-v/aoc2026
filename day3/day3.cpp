@@ -61,10 +61,51 @@ uint32_t checkSquares(const std::vector<uint8_t>& grid, size_t row, size_t col, 
     return squareFound;
 }
 
-
+// Look for rotated Squares like below
+//
+// .#...
+// ....#
+// .....
+// #....
+// ...#.
+// 
+// Logic: Ok rotated square is always going to be below the top tree,
+// Lets look for #'s after, then the slope of it should find the bottom trees
+// If there's trees on both of them, we found a valid square
+//
 uint32_t checkRotatedSquares(const std::vector<uint8_t>& grid, size_t row, size_t col, size_t gridLength) {
     auto squareFound = 0;
 
+    for(size_t r = row + 1; r < gridLength; r++) {
+        for(size_t c = col + 1; c < gridLength; c++) {
+            if(grid[r * gridLength + c] == 1) {
+                //we found the right most tree
+                auto x = c - col;
+                auto y = r - row;
+                //bottm right coords
+                size_t bx = r + x;
+                size_t by = c - y;
+                auto bottomRightCoord = (bx * gridLength) + by;
+                //bottom left coords
+                int ax = row + x;
+                int ay = col - y;
+                auto bottomLeftCoord = (ax * gridLength) + ay;
+
+                if(ax < gridLength &&  ay < gridLength && grid[bottomLeftCoord] == 1 &&
+                    bx < gridLength && by < gridLength && grid[bottomRightCoord] == 1)
+                {
+                    std::println("check coords: \n top:{} right:{} left:{} bottom:{}", 
+                        row * gridLength + col,
+                        r * gridLength + c,
+                        bottomLeftCoord,
+                        bottomRightCoord
+                        );
+                    squareFound++;
+                }
+            }
+        }
+    }
+    
 
     return squareFound;
 }
