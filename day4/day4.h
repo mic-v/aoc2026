@@ -4,5 +4,8 @@
 #include <string>
 #include <vector>
 
-uint32_t findRequiredInstructions(std::string str);
+size_t findMinimumInstructions(std::string line);
 uint32_t findTotalRequiredInstructions(const std::vector<std::string>& instructions);
+
+// Part 2
+
